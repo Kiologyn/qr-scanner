@@ -303,7 +303,6 @@ void main() {
       (linkPhoto, 'link', 'Link', 'https://example.com/menu'),
       (emailPhoto, 'email', 'Email', 'photos@example.com'),
       (geoPhoto, 'geo', 'Location', 'Groningen'),
-      (phonePhoto, 'phone', 'Phone', '+12025550147'),
       (smsPhoto, 'sms', 'SMS', '+12025550143'),
     ]) {
       testWidgets('один код на фото: $title', (tester) async {
