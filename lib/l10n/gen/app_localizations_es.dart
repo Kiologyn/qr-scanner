@@ -29,6 +29,9 @@ class AppLocalizationsEs extends AppLocalizations {
   String get openPhoto => 'Abrir foto';
 
   @override
+  String get flashlight => 'Linterna';
+
+  @override
   String get galleryLoadError => 'No se pudo abrir la imagen';
 
   @override
@@ -278,4 +281,75 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get appSip => 'Llamada SIP';
+
+  @override
+  String get settings => 'Ajustes';
+
+  @override
+  String get settingsLockScreen => 'Pantalla de bloqueo';
+
+  @override
+  String get showOverLock => 'Abrir sobre la pantalla de bloqueo';
+
+  @override
+  String get showOverLockHint =>
+      'Escanea sin desbloquear. El historial, las fotos y las acciones siguen pidiendo desbloquear.';
+
+  @override
+  String get xiaomiLockPermissionHint =>
+      'En Xiaomi, permite también «Pantalla de bloqueo» en los ajustes de la app, en Otros permisos.';
+
+  @override
+  String get lockShortcut => 'Acceso directo en la pantalla de bloqueo';
+
+  @override
+  String get lockShortcutHint =>
+      'El escáner en una esquina de la pantalla de bloqueo. Al cambiar de esquina, los accesos directos se intercambian; «No» devuelve los que había antes.';
+
+  @override
+  String get lockShortcutOff => 'No';
+
+  @override
+  String get lockShortcutLeft => 'Izquierda';
+
+  @override
+  String get lockShortcutRight => 'Derecha';
+
+  @override
+  String get lockShortcutSetup =>
+      'Requiere una configuración única: un permiso del sistema que solo se concede por depuración USB o inalámbrica.';
+
+  @override
+  String get grantWithShizuku => 'Conceder con Shizuku';
+
+  @override
+  String get shizukuNotRunning =>
+      'Shizuku está instalado pero no se está ejecutando. Inícialo y vuelve aquí.';
+
+  @override
+  String get howToSetUp => 'Cómo configurarlo';
+
+  @override
+  String get grantFailed =>
+      'No se pudo conceder el permiso. En Xiaomi, activa «Depuración USB (ajustes de seguridad)» en Opciones de desarrollador.';
+
+  @override
+  String get grantDenied => 'Shizuku no permitió el acceso';
+
+  @override
+  String get shortcutChangeFailed => 'No se pudo cambiar el acceso directo';
+
+  @override
+  String get lockPermissionMissing =>
+      'Xiaomi aún no deja que la app se muestre en la pantalla de bloqueo: permite «Pantalla de bloqueo» en Otros permisos.';
+
+  @override
+  String get autostartMissing =>
+      'El inicio automático está desactivado, así que el acceso directo desaparece al reiniciar. Busca QR Scanner en la lista y actívalo.';
+
+  @override
+  String get allow => 'Permitir';
+
+  @override
+  String get turnOn => 'Activar';
 }

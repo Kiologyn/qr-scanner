@@ -28,6 +28,9 @@ class AppLocalizationsZh extends AppLocalizations {
   String get openPhoto => '打开照片';
 
   @override
+  String get flashlight => '手电筒';
+
+  @override
   String get galleryLoadError => '无法打开图片';
 
   @override
@@ -276,4 +279,67 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get appSip => 'SIP 通话';
+
+  @override
+  String get settings => '设置';
+
+  @override
+  String get settingsLockScreen => '锁屏';
+
+  @override
+  String get showOverLock => '在锁屏上打开';
+
+  @override
+  String get showOverLockHint => '无需解锁即可扫描。历史记录、照片和操作仍需解锁。';
+
+  @override
+  String get xiaomiLockPermissionHint => '在小米手机上，还需在应用设置的「其他权限」中允许「锁屏显示」。';
+
+  @override
+  String get lockShortcut => '锁屏快捷方式';
+
+  @override
+  String get lockShortcutHint => '将扫描器放在锁屏角落。切换角落时快捷方式会互换位置，选择「关闭」会恢复原来的快捷方式。';
+
+  @override
+  String get lockShortcutOff => '关闭';
+
+  @override
+  String get lockShortcutLeft => '左侧';
+
+  @override
+  String get lockShortcutRight => '右侧';
+
+  @override
+  String get lockShortcutSetup => '需要一次性设置：一项只能通过 USB 调试或无线调试授予的系统权限。';
+
+  @override
+  String get grantWithShizuku => '通过 Shizuku 授权';
+
+  @override
+  String get shizukuNotRunning => 'Shizuku 已安装但未运行。请启动它，然后回到这里。';
+
+  @override
+  String get howToSetUp => '设置方法';
+
+  @override
+  String get grantFailed => '无法授予权限。在小米手机上，请在开发者选项中开启「USB 调试（安全设置）」。';
+
+  @override
+  String get grantDenied => 'Shizuku 未允许访问';
+
+  @override
+  String get shortcutChangeFailed => '无法更改快捷方式';
+
+  @override
+  String get lockPermissionMissing => '小米尚未允许应用在锁屏上显示：请在「其他权限」中允许「锁屏显示」。';
+
+  @override
+  String get autostartMissing => '自启动已关闭，重启后快捷方式会消失。请在列表中找到 QR Scanner 并开启。';
+
+  @override
+  String get allow => '允许';
+
+  @override
+  String get turnOn => '开启';
 }

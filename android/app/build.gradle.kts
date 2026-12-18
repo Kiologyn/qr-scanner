@@ -62,3 +62,9 @@ kotlin {
 flutter {
     source = "../.."
 }
+
+dependencies {
+    // Разовая выдача WRITE_SECURE_SETTINGS без компьютера (ShizukuGrant.kt).
+    implementation("dev.rikka.shizuku:api:13.1.5")
+    implementation("dev.rikka.shizuku:provider:13.1.5")
+}

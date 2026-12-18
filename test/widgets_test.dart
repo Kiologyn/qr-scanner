@@ -31,6 +31,9 @@ class FakeActions extends QrActions {
   final stores = <AppLinkPayload>[];
 
   @override
+  Future<bool> unlock() async => true;
+
+  @override
   Future<void> copy(String text) async => copied.add(text);
 
   @override

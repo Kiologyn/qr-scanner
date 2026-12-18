@@ -29,6 +29,9 @@ class AppLocalizationsRu extends AppLocalizations {
   String get openPhoto => 'Открыть фото';
 
   @override
+  String get flashlight => 'Фонарик';
+
+  @override
   String get galleryLoadError => 'Не удалось открыть изображение';
 
   @override
@@ -278,4 +281,75 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get appSip => 'SIP-звонок';
+
+  @override
+  String get settings => 'Настройки';
+
+  @override
+  String get settingsLockScreen => 'Экран блокировки';
+
+  @override
+  String get showOverLock => 'Открывать поверх экрана блокировки';
+
+  @override
+  String get showOverLockHint =>
+      'Сканировать без разблокировки. История, фото и действия всё равно попросят разблокировать.';
+
+  @override
+  String get xiaomiLockPermissionHint =>
+      'На Xiaomi ещё разрешите «Экран блокировки» в настройках приложения, в разделе «Другие разрешения».';
+
+  @override
+  String get lockShortcut => 'Ярлык на экране блокировки';
+
+  @override
+  String get lockShortcutHint =>
+      'Сканер в углу экрана блокировки. При смене угла ярлыки меняются местами, «Нет» возвращает те, что стояли раньше.';
+
+  @override
+  String get lockShortcutOff => 'Нет';
+
+  @override
+  String get lockShortcutLeft => 'Слева';
+
+  @override
+  String get lockShortcutRight => 'Справа';
+
+  @override
+  String get lockShortcutSetup =>
+      'Нужна разовая настройка: системное разрешение, которое выдаётся только через отладку по USB или Wi-Fi.';
+
+  @override
+  String get grantWithShizuku => 'Выдать через Shizuku';
+
+  @override
+  String get shizukuNotRunning =>
+      'Shizuku установлен, но не запущен. Запустите его и вернитесь сюда.';
+
+  @override
+  String get howToSetUp => 'Как настроить';
+
+  @override
+  String get grantFailed =>
+      'Не удалось выдать разрешение. На Xiaomi включите «Отладка по USB (настройки безопасности)» в разделе «Для разработчиков».';
+
+  @override
+  String get grantDenied => 'Shizuku не разрешил доступ';
+
+  @override
+  String get shortcutChangeFailed => 'Не удалось изменить ярлык';
+
+  @override
+  String get lockPermissionMissing =>
+      'Xiaomi пока не даёт приложению показываться на экране блокировки: разрешите «Экран блокировки» в «Других разрешениях».';
+
+  @override
+  String get autostartMissing =>
+      'Автозапуск выключен: после перезагрузки ярлык пропадёт. Найдите в списке QR Scanner и включите его.';
+
+  @override
+  String get allow => 'Разрешить';
+
+  @override
+  String get turnOn => 'Включить';
 }

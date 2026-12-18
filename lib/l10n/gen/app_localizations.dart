@@ -137,6 +137,12 @@ abstract class AppLocalizations {
   /// **'Open photo'**
   String get openPhoto;
 
+  /// No description provided for @flashlight.
+  ///
+  /// In en, this message translates to:
+  /// **'Flashlight'**
+  String get flashlight;
+
   /// No description provided for @galleryLoadError.
   ///
   /// In en, this message translates to:
@@ -616,6 +622,132 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'SIP call'**
   String get appSip;
+
+  /// No description provided for @settings.
+  ///
+  /// In en, this message translates to:
+  /// **'Settings'**
+  String get settings;
+
+  /// No description provided for @settingsLockScreen.
+  ///
+  /// In en, this message translates to:
+  /// **'Lock screen'**
+  String get settingsLockScreen;
+
+  /// No description provided for @showOverLock.
+  ///
+  /// In en, this message translates to:
+  /// **'Open over the lock screen'**
+  String get showOverLock;
+
+  /// No description provided for @showOverLockHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Scan without unlocking. History, photos and actions still ask to unlock.'**
+  String get showOverLockHint;
+
+  /// No description provided for @xiaomiLockPermissionHint.
+  ///
+  /// In en, this message translates to:
+  /// **'On Xiaomi, also allow “Lock screen” in the app settings, under Other permissions.'**
+  String get xiaomiLockPermissionHint;
+
+  /// No description provided for @lockShortcut.
+  ///
+  /// In en, this message translates to:
+  /// **'Lock screen shortcut'**
+  String get lockShortcut;
+
+  /// No description provided for @lockShortcutHint.
+  ///
+  /// In en, this message translates to:
+  /// **'The scanner in a corner of the lock screen. When you change the corner, the shortcuts swap; Off brings back the ones that stood there before.'**
+  String get lockShortcutHint;
+
+  /// No description provided for @lockShortcutOff.
+  ///
+  /// In en, this message translates to:
+  /// **'Off'**
+  String get lockShortcutOff;
+
+  /// No description provided for @lockShortcutLeft.
+  ///
+  /// In en, this message translates to:
+  /// **'Left'**
+  String get lockShortcutLeft;
+
+  /// No description provided for @lockShortcutRight.
+  ///
+  /// In en, this message translates to:
+  /// **'Right'**
+  String get lockShortcutRight;
+
+  /// No description provided for @lockShortcutSetup.
+  ///
+  /// In en, this message translates to:
+  /// **'Needs a one-time setup: a system permission that only USB or wireless debugging can give.'**
+  String get lockShortcutSetup;
+
+  /// No description provided for @grantWithShizuku.
+  ///
+  /// In en, this message translates to:
+  /// **'Grant with Shizuku'**
+  String get grantWithShizuku;
+
+  /// No description provided for @shizukuNotRunning.
+  ///
+  /// In en, this message translates to:
+  /// **'Shizuku is installed but not running. Start it, then come back here.'**
+  String get shizukuNotRunning;
+
+  /// No description provided for @howToSetUp.
+  ///
+  /// In en, this message translates to:
+  /// **'How to set up'**
+  String get howToSetUp;
+
+  /// No description provided for @grantFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn\'t grant the permission. On Xiaomi, turn on “USB debugging (Security settings)” in Developer options.'**
+  String get grantFailed;
+
+  /// No description provided for @grantDenied.
+  ///
+  /// In en, this message translates to:
+  /// **'Shizuku access was not allowed'**
+  String get grantDenied;
+
+  /// No description provided for @shortcutChangeFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn\'t change the shortcut'**
+  String get shortcutChangeFailed;
+
+  /// No description provided for @lockPermissionMissing.
+  ///
+  /// In en, this message translates to:
+  /// **'Xiaomi doesn\'t let the app show on the lock screen yet: allow “Lock screen” in Other permissions.'**
+  String get lockPermissionMissing;
+
+  /// No description provided for @autostartMissing.
+  ///
+  /// In en, this message translates to:
+  /// **'Autostart is off, so the shortcut disappears after a restart. Find QR Scanner in the list and turn it on.'**
+  String get autostartMissing;
+
+  /// No description provided for @allow.
+  ///
+  /// In en, this message translates to:
+  /// **'Allow'**
+  String get allow;
+
+  /// No description provided for @turnOn.
+  ///
+  /// In en, this message translates to:
+  /// **'Turn on'**
+  String get turnOn;
 }
 
 class _AppLocalizationsDelegate

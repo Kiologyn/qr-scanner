@@ -9,6 +9,7 @@ import '../../l10n/l10n.dart';
 import '../gallery/gallery_screen.dart';
 import '../history/history_screen.dart';
 import '../history/history_store.dart';
+import '../lock/device_lock.dart';
 import '../payload/qr_payload.dart';
 import '../result/result_sheet.dart';
 import 'frame_painter.dart';
@@ -42,6 +43,15 @@ class _ScannerScreenState extends State<ScannerScreen>
   /// Камера нужна, только когда сверху нет формы и экрана с фото.
   bool _busy = false;
 
+  /// Фонарик включён кнопкой. Светит он, только пока идёт сканирование:
+  /// под формой результата, историей и фото камера выключена, а вместе
+  /// с ней и фонарик; при возврате к сканированию он загорается снова.
+  bool _torchWanted = false;
+
+  /// Запрос на переключение отправлен, а новое состояние ещё не пришло.
+  bool _torchPending = false;
+  TorchState _torchState = TorchState.unavailable;
+
   /// Сигналы от Android: плитка в шторке нажата при уже открытом приложении.
   static const _platform = MethodChannel('qr_scanner/intents');
 
@@ -49,8 +59,12 @@ class _ScannerScreenState extends State<ScannerScreen>
   void initState() {
     super.initState();
     WidgetsBinding.instance.addObserver(this);
+    _controller.addListener(_onControllerChanged);
     _platform.setMethodCallHandler((call) async {
-      if (call.method == 'openScanner' && mounted) {
+      // openScanner: плитка нажата при открытом приложении; screenOff: экран
+      // погас, и поверх блокировки при следующем запуске должен быть сканер.
+      if ((call.method == 'openScanner' || call.method == 'screenOff') &&
+          mounted) {
         // Закрыть форму, фото или историю: камера включится сама.
         Navigator.of(context).popUntil((route) => route.isFirst);
       }
@@ -67,6 +81,7 @@ class _ScannerScreenState extends State<ScannerScreen>
     WidgetsBinding.instance.removeObserver(this);
     _platform.setMethodCallHandler(null);
     _lostTimer?.cancel();
+    _controller.removeListener(_onControllerChanged);
     unawaited(_controller.dispose());
     if (widget.history == null) _history.dispose();
     super.dispose();
@@ -85,6 +100,35 @@ class _ScannerScreenState extends State<ScannerScreen>
       case _:
         break;
     }
+  }
+
+  void _onControllerChanged() {
+    final state = _controller.value.torchState;
+    if (state != _torchState) {
+      _torchPending = false;
+      // Кнопка видна, только если у камеры есть вспышка.
+      if (mounted) setState(() => _torchState = state);
+    }
+    _syncTorch();
+  }
+
+  /// Приводит фонарик к [_torchWanted], если камера сейчас сканирует.
+  /// Камера при каждом запуске стартует с выключенным фонариком.
+  void _syncTorch() {
+    final value = _controller.value;
+    if (_busy || !value.isRunning || _torchPending) return;
+    final state = value.torchState;
+    if (state != TorchState.on && state != TorchState.off) return;
+    if ((state == TorchState.on) == _torchWanted) return;
+    _torchPending = true;
+    _controller.toggleTorch().catchError((Object _) {
+      _torchPending = false;
+    });
+  }
+
+  void _toggleTorch() {
+    setState(() => _torchWanted = !_torchWanted);
+    _syncTorch();
   }
 
   void _onDetect(BarcodeCapture capture) {
@@ -154,7 +198,12 @@ class _ScannerScreenState extends State<ScannerScreen>
     }
   }
 
-  Future<void> _pickImage() => _withCameraOff(() async {
+  Future<void> _pickImage() async {
+    if (!await DeviceLock.unlock() || !mounted) return;
+    await _pickImageUnlocked();
+  }
+
+  Future<void> _pickImageUnlocked() => _withCameraOff(() async {
     final file = await ImagePicker().pickImage(
       source: ImageSource.gallery,
       requestFullMetadata: false,
@@ -170,7 +219,12 @@ class _ScannerScreenState extends State<ScannerScreen>
     );
   });
 
-  Future<void> _openHistory() => _withCameraOff(
+  Future<void> _openHistory() async {
+    if (!await DeviceLock.unlock() || !mounted) return;
+    await _openHistoryUnlocked();
+  }
+
+  Future<void> _openHistoryUnlocked() => _withCameraOff(
     () => Navigator.of(context).push(
       MaterialPageRoute<void>(builder: (_) => HistoryScreen(store: _history)),
     ),
@@ -203,30 +257,41 @@ class _ScannerScreenState extends State<ScannerScreen>
                 IgnorePointer(
                   child: AnimatedScanFrame(target: _target, locked: _locked),
                 ),
+                // Три кнопки в ряд: история, фонарик под большим пальцем, фото.
                 SafeArea(
                   child: Align(
-                    alignment: Alignment.bottomLeft,
+                    alignment: Alignment.bottomCenter,
                     child: Padding(
                       padding: const EdgeInsets.all(24),
-                      child: _RoundButton(
-                        key: const Key('history-button'),
-                        icon: Icons.history,
-                        tooltip: context.l10n.history,
-                        onPressed: _openHistory,
-                      ),
-                    ),
-                  ),
-                ),
-                SafeArea(
-                  child: Align(
-                    alignment: Alignment.bottomRight,
-                    child: Padding(
-                      padding: const EdgeInsets.all(24),
-                      child: _RoundButton(
-                        key: const Key('gallery-button'),
-                        icon: Icons.photo_library_outlined,
-                        tooltip: context.l10n.openPhoto,
-                        onPressed: _pickImage,
+                      child: Row(
+                        mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                        children: [
+                          _RoundButton(
+                            key: const Key('history-button'),
+                            icon: Icons.history,
+                            tooltip: context.l10n.history,
+                            onPressed: _openHistory,
+                          ),
+                          // Без вспышки на камере кнопки нет, место остаётся.
+                          if (_torchState != TorchState.unavailable)
+                            _RoundButton(
+                              key: const Key('torch-button'),
+                              icon: _torchWanted
+                                  ? Icons.flashlight_on
+                                  : Icons.flashlight_off_outlined,
+                              tooltip: context.l10n.flashlight,
+                              active: _torchWanted,
+                              onPressed: _toggleTorch,
+                            )
+                          else
+                            const SizedBox.square(dimension: _RoundButton.size),
+                          _RoundButton(
+                            key: const Key('gallery-button'),
+                            icon: Icons.photo_library_outlined,
+                            tooltip: context.l10n.openPhoto,
+                            onPressed: _pickImage,
+                          ),
+                        ],
                       ),
                     ),
                   ),
@@ -246,9 +311,13 @@ class _RoundButton extends StatelessWidget {
     required this.icon,
     required this.tooltip,
     required this.onPressed,
+    this.active = false,
   });
 
+  static const double size = 60;
+
   final IconData icon;
+  final bool active;
   final String tooltip;
   final VoidCallback onPressed;
 
@@ -257,14 +326,18 @@ class _RoundButton extends StatelessWidget {
     return Tooltip(
       message: tooltip,
       child: Material(
-        color: Colors.black54,
+        color: active ? Colors.white : Colors.black54,
         shape: const CircleBorder(side: BorderSide(color: Colors.white24)),
         clipBehavior: Clip.antiAlias,
         child: InkWell(
           onTap: onPressed,
           child: SizedBox.square(
-            dimension: 60,
-            child: Icon(icon, color: Colors.white, size: 28),
+            dimension: size,
+            child: Icon(
+              icon,
+              color: active ? Colors.black : Colors.white,
+              size: 28,
+            ),
           ),
         ),
       ),

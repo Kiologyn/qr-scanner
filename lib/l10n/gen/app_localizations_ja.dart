@@ -29,6 +29,9 @@ class AppLocalizationsJa extends AppLocalizations {
   String get openPhoto => '写真を開く';
 
   @override
+  String get flashlight => 'ライト';
+
+  @override
   String get galleryLoadError => '画像を開けませんでした';
 
   @override
@@ -277,4 +280,74 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String get appSip => 'SIP通話';
+
+  @override
+  String get settings => '設定';
+
+  @override
+  String get settingsLockScreen => 'ロック画面';
+
+  @override
+  String get showOverLock => 'ロック画面の上で開く';
+
+  @override
+  String get showOverLockHint => 'ロックを解除せずにスキャンできます。履歴、写真、操作にはロック解除が必要です。';
+
+  @override
+  String get xiaomiLockPermissionHint =>
+      'Xiaomi では、アプリ設定の「その他の権限」で「ロック画面」も許可してください。';
+
+  @override
+  String get lockShortcut => 'ロック画面のショートカット';
+
+  @override
+  String get lockShortcutHint =>
+      'ロック画面の隅にスキャナーを置きます。隅を変えるとショートカットが入れ替わり、「オフ」で元のショートカットに戻ります。';
+
+  @override
+  String get lockShortcutOff => 'オフ';
+
+  @override
+  String get lockShortcutLeft => '左';
+
+  @override
+  String get lockShortcutRight => '右';
+
+  @override
+  String get lockShortcutSetup =>
+      '一度だけ設定が必要です。USB デバッグまたはワイヤレスデバッグでのみ付与できるシステム権限です。';
+
+  @override
+  String get grantWithShizuku => 'Shizuku で許可';
+
+  @override
+  String get shizukuNotRunning =>
+      'Shizuku はインストールされていますが、起動していません。起動してからここに戻ってください。';
+
+  @override
+  String get howToSetUp => '設定方法';
+
+  @override
+  String get grantFailed =>
+      '権限を付与できませんでした。Xiaomi では、開発者向けオプションで「USB デバッグ（セキュリティ設定）」をオンにしてください。';
+
+  @override
+  String get grantDenied => 'Shizuku がアクセスを許可しませんでした';
+
+  @override
+  String get shortcutChangeFailed => 'ショートカットを変更できませんでした';
+
+  @override
+  String get lockPermissionMissing =>
+      'Xiaomi ではまだロック画面への表示が許可されていません。「その他の権限」で「ロック画面」を許可してください。';
+
+  @override
+  String get autostartMissing =>
+      '自動起動がオフのため、再起動するとショートカットが消えます。一覧で QR Scanner を探してオンにしてください。';
+
+  @override
+  String get allow => '許可';
+
+  @override
+  String get turnOn => 'オンにする';
 }
