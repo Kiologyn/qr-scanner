@@ -280,4 +280,75 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get appSip => 'SIP call';
+
+  @override
+  String get settings => 'Settings';
+
+  @override
+  String get settingsLockScreen => 'Lock screen';
+
+  @override
+  String get showOverLock => 'Open over the lock screen';
+
+  @override
+  String get showOverLockHint =>
+      'Scan without unlocking. History, photos and actions still ask to unlock.';
+
+  @override
+  String get xiaomiLockPermissionHint =>
+      'On Xiaomi, also allow “Lock screen” in the app settings, under Other permissions.';
+
+  @override
+  String get lockShortcut => 'Lock screen shortcut';
+
+  @override
+  String get lockShortcutHint =>
+      'The scanner in a corner of the lock screen. When you change the corner, the shortcuts swap; Off brings back the ones that stood there before.';
+
+  @override
+  String get lockShortcutOff => 'Off';
+
+  @override
+  String get lockShortcutLeft => 'Left';
+
+  @override
+  String get lockShortcutRight => 'Right';
+
+  @override
+  String get lockShortcutSetup =>
+      'Needs a one-time setup: a system permission that only USB or wireless debugging can give.';
+
+  @override
+  String get grantWithShizuku => 'Grant with Shizuku';
+
+  @override
+  String get shizukuNotRunning =>
+      'Shizuku is installed but not running. Start it, then come back here.';
+
+  @override
+  String get howToSetUp => 'How to set up';
+
+  @override
+  String get grantFailed =>
+      'Couldn\'t grant the permission. On Xiaomi, turn on “USB debugging (Security settings)” in Developer options.';
+
+  @override
+  String get grantDenied => 'Shizuku access was not allowed';
+
+  @override
+  String get shortcutChangeFailed => 'Couldn\'t change the shortcut';
+
+  @override
+  String get lockPermissionMissing =>
+      'Xiaomi doesn\'t let the app show on the lock screen yet: allow “Lock screen” in Other permissions.';
+
+  @override
+  String get autostartMissing =>
+      'Autostart is off, so the shortcut disappears after a restart. Find QR Scanner in the list and turn it on.';
+
+  @override
+  String get allow => 'Allow';
+
+  @override
+  String get turnOn => 'Turn on';
 }

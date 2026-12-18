@@ -1,5 +1,6 @@
 import 'dart:async';
 
+import 'package:flutter/foundation.dart';
 import 'package:intl/intl.dart';
 import 'package:material_ui/material_ui.dart';
 
@@ -8,6 +9,7 @@ import '../../l10n/l10n.dart';
 import '../payload/qr_payload.dart';
 import '../result/qr_actions.dart';
 import '../result/result_sheet.dart';
+import '../settings/settings_screen.dart';
 import 'history_store.dart';
 
 class HistoryScreen extends StatefulWidget {
@@ -87,6 +89,18 @@ class _HistoryScreenState extends State<HistoryScreen> {
                   tooltip: context.l10n.historyClearTooltip,
                   icon: const Icon(Icons.delete_sweep_outlined),
                   onPressed: _confirmClear,
+                ),
+              // Настройки нужны редко, поэтому они здесь, а не на сканере.
+              if (defaultTargetPlatform == TargetPlatform.android)
+                IconButton(
+                  key: const Key('settings-button'),
+                  tooltip: context.l10n.settings,
+                  icon: const Icon(Icons.settings_outlined),
+                  onPressed: () => Navigator.of(context).push(
+                    MaterialPageRoute<void>(
+                      builder: (_) => const SettingsScreen(),
+                    ),
+                  ),
                 ),
             ],
           ),

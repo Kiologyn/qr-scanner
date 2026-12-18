@@ -125,8 +125,11 @@ class ResultSheet extends StatelessWidget {
           Expanded(
             child: Builder(
               builder: (btnContext) => OutlinedButton.icon(
-                onPressed: () =>
-                    actions.share(copyText, origin: originOf(btnContext)),
+                onPressed: () async {
+                  final origin = originOf(btnContext);
+                  if (!await actions.unlock()) return;
+                  await actions.share(copyText, origin: origin);
+                },
                 icon: const Icon(Icons.share_outlined),
                 label: Text(context.l10n.share),
               ),
@@ -138,7 +141,12 @@ class ResultSheet extends StatelessWidget {
   }
 
   List<_Action> _primaryActions(BuildContext context) {
-    void run(Future<Object?> Function() f) => unawaited(_guard(context, f));
+    // Действия открывают другие приложения: сначала снять блокировку,
+    // если сканер открыт поверх неё.
+    void run(Future<Object?> Function() f) => unawaited(() async {
+      if (!await actions.unlock() || !context.mounted) return;
+      await _guard(context, f);
+    }());
     final l = context.l10n;
 
     return switch (payload) {

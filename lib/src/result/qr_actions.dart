@@ -6,6 +6,7 @@ import 'package:material_ui/material_ui.dart';
 import 'package:share_plus/share_plus.dart';
 import 'package:url_launcher/url_launcher.dart';
 
+import '../lock/device_lock.dart';
 import '../payload/qr_payload.dart';
 
 /// Действия над содержимым кода. Всё, что зависит от платформы, собрано здесь.
@@ -19,6 +20,9 @@ class QrActions {
   /// Подключение к Wi-Fi из приложения есть только на Android:
   /// на iOS для этого нужен платный entitlement Hotspot Configuration.
   bool get canConnectWifi => _isAndroid;
+
+  /// Снимает блокировку перед действием, если сканер открыт поверх неё.
+  Future<bool> unlock() => DeviceLock.unlock();
 
   Future<void> copy(String text) =>
       Clipboard.setData(ClipboardData(text: text));

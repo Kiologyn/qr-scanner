@@ -9,6 +9,7 @@ import '../../l10n/l10n.dart';
 import '../gallery/gallery_screen.dart';
 import '../history/history_screen.dart';
 import '../history/history_store.dart';
+import '../lock/device_lock.dart';
 import '../payload/qr_payload.dart';
 import '../result/result_sheet.dart';
 import 'frame_painter.dart';
@@ -60,7 +61,10 @@ class _ScannerScreenState extends State<ScannerScreen>
     WidgetsBinding.instance.addObserver(this);
     _controller.addListener(_onControllerChanged);
     _platform.setMethodCallHandler((call) async {
-      if (call.method == 'openScanner' && mounted) {
+      // openScanner: плитка нажата при открытом приложении; screenOff: экран
+      // погас, и поверх блокировки при следующем запуске должен быть сканер.
+      if ((call.method == 'openScanner' || call.method == 'screenOff') &&
+          mounted) {
         // Закрыть форму, фото или историю: камера включится сама.
         Navigator.of(context).popUntil((route) => route.isFirst);
       }
@@ -194,7 +198,12 @@ class _ScannerScreenState extends State<ScannerScreen>
     }
   }
 
-  Future<void> _pickImage() => _withCameraOff(() async {
+  Future<void> _pickImage() async {
+    if (!await DeviceLock.unlock() || !mounted) return;
+    await _pickImageUnlocked();
+  }
+
+  Future<void> _pickImageUnlocked() => _withCameraOff(() async {
     final file = await ImagePicker().pickImage(
       source: ImageSource.gallery,
       requestFullMetadata: false,
@@ -210,7 +219,12 @@ class _ScannerScreenState extends State<ScannerScreen>
     );
   });
 
-  Future<void> _openHistory() => _withCameraOff(
+  Future<void> _openHistory() async {
+    if (!await DeviceLock.unlock() || !mounted) return;
+    await _openHistoryUnlocked();
+  }
+
+  Future<void> _openHistoryUnlocked() => _withCameraOff(
     () => Navigator.of(context).push(
       MaterialPageRoute<void>(builder: (_) => HistoryScreen(store: _history)),
     ),
