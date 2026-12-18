@@ -7,10 +7,17 @@ save the contact, add the event to the calendar. It also finds codes on photos a
 No ads and no account. Codes are read on the phone itself, and the history stays on it.
 
 <p>
-  <img src="docs/gallery.png" alt="A photo with three QR codes, each one framed" width="200">
-  <img src="docs/wifi.png" alt="A scanned Wi-Fi code: network, security, password and a Connect button" width="200">
-  <img src="docs/app-link.png" alt="A Telegram link when Telegram is not installed: open in browser or install" width="200">
-  <img src="docs/history.png" alt="The history of scanned codes" width="200">
+  <img src="docs/photo-codes.webp" alt="A graffiti wall with five QR codes on stickers, each one framed" width="160">
+  <img src="docs/photo-package.webp" alt="A parcel with two QR codes and barcodes: only the QR codes are framed" width="160">
+  <img src="docs/wifi.webp" alt="A Wi-Fi code on a café table: network, security, password and a Connect button" width="160">
+  <img src="docs/link.webp" alt="A link from a card on a restaurant table: open, copy, share" width="160">
+  <img src="docs/location.webp" alt="A place from a QR code on a flag: coordinates, place name and Open in Maps" width="160">
+</p>
+<p>
+  <img src="docs/email.webp" alt="An email address from a sign on a wedding table and a Send email button" width="160">
+  <img src="docs/sms.webp" alt="An SMS from a sticker on a glass door: number, message and Send SMS" width="160">
+  <img src="docs/app-link.png" alt="A Telegram link when Telegram is not installed: open in browser or install" width="160">
+  <img src="docs/history.png" alt="The history of scanned codes" width="160">
 </p>
 
 ## Download
@@ -105,4 +112,11 @@ back both corners as they were before.
 - **Run at startup, change system settings:** only for the [lock screen shortcut on
   Xiaomi](#lock-screen-shortcut-on-xiaomi). The second one can't be granted from the phone's settings, so
   on other phones these do nothing.
+
+## Photos in the screenshots
+
+The photos come from [Unsplash](https://unsplash.com) and [Pexels](https://www.pexels.com); the flag is
+[*QR Code flag in Groningen city*](https://commons.wikimedia.org/wiki/File:QR_Code_flag_in_Groningen_city.jpg)
+by Cookie Nguyen, [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/), and the location
+screenshot with it is under the same license. The QR codes on them were replaced with examples.
 
