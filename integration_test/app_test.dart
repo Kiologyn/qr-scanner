@@ -18,6 +18,7 @@ import 'package:qr_scanner/src/result/result_sheet.dart';
 import 'package:qr_scanner/src/scan/code_detector.dart';
 import 'package:qr_scanner/src/scan/frame_painter.dart';
 
+import 'readme_photos.dart';
 import 'table_photo.dart';
 
 /// Код на тестовой картинке: содержимое и ожидаемый прямоугольник в пикселях.
@@ -136,6 +137,25 @@ class KnownCodesDetector implements CodeDetector {
   ];
 }
 
+/// То же для фото README: углы кодов записаны рядом с картинкой.
+class PhotoCodesDetector implements CodeDetector {
+  PhotoCodesDetector(this.photo);
+
+  final ReadmePhoto photo;
+
+  @override
+  Future<List<DetectedCode>> detect(String imagePath) async => [
+    for (final c in photo.codes) DetectedCode(c.value, c.corners),
+  ];
+}
+
+Future<String> writePhoto(ReadmePhoto photo, String name) async {
+  final dir = await getTemporaryDirectory();
+  final file = File('${dir.path}/readme_$name.webp');
+  await file.writeAsBytes(base64Decode(photo.webpBase64));
+  return file.path;
+}
+
 bool get _realRecognition => Platform.isAndroid;
 
 void main() {
@@ -229,7 +249,6 @@ void main() {
       find.byKey(const Key('code-frames')),
     );
     expect((painter.painter! as CodeFramesPainter).frames, hasLength(3));
-    await screenshot(tester, '01_gallery_three_codes');
 
     // Нажимаем в центр второго кода (Wi-Fi), пересчитав координаты под экран.
     final view = tester.getSize(find.byType(GalleryScreen));
@@ -243,7 +262,57 @@ void main() {
     expect(find.text('Wi-Fi network'), findsOneWidget);
     expect(find.text('Home'), findsOneWidget);
     expect(find.text('password123'), findsOneWidget);
-    await screenshot(tester, '02_wifi_result');
+  });
+
+  // Скриншоты для README: настоящие фото, на Android распознаёт ML Kit.
+  group('фото для README', () {
+    Future<void> openPhoto(
+      WidgetTester tester,
+      ReadmePhoto photo,
+      String name,
+    ) async {
+      final path = await writePhoto(photo, name);
+      await tester.pumpWidget(
+        QrApp(
+          locale: const Locale('en'),
+          home: GalleryScreen(
+            imagePath: path,
+            detector: _realRecognition ? null : PhotoCodesDetector(photo),
+          ),
+        ),
+      );
+    }
+
+    for (final (photo, name, count) in [
+      (codesPhoto, 'codes', 5),
+      (packagePhoto, 'package', 2),
+    ]) {
+      testWidgets('несколько кодов на фото ($name): рамки', (tester) async {
+        await openPhoto(tester, photo, name);
+        await pumpUntil(
+          tester,
+          find.text('Codes found: $count. Tap the one you need'),
+        );
+        await screenshot(tester, 'photo_$name');
+      });
+    }
+
+    // Один код: форма открывается сразу, у каждого фото свой тип.
+    for (final (photo, name, title, value) in [
+      (wifiPhoto, 'wifi', 'Wi-Fi network', 'Cafe Guest'),
+      (linkPhoto, 'link', 'Link', 'https://example.com/menu'),
+      (emailPhoto, 'email', 'Email', 'photos@example.com'),
+      (geoPhoto, 'geo', 'Location', 'Groningen'),
+      (phonePhoto, 'phone', 'Phone', '+12025550147'),
+      (smsPhoto, 'sms', 'SMS', '+12025550143'),
+    ]) {
+      testWidgets('один код на фото: $title', (tester) async {
+        await openPhoto(tester, photo, name);
+        await pumpUntil(tester, find.text(title));
+        expect(find.text(value), findsOneWidget);
+        await screenshot(tester, 'result_$name');
+      });
+    }
   });
 
   testWidgets('ссылка tg:// без Telegram: настоящий запуск и диалог', (
@@ -275,16 +344,19 @@ void main() {
     if (file.existsSync()) file.deleteSync();
     final store = HistoryStore(file: () async => file);
     final now = DateTime.now();
-    await store.add(
-      'Just some text',
-      now: now.subtract(const Duration(days: 3)),
-    );
-    await store.add(
-      'WIFI:T:WPA;S:Home;P:password123;;',
-      now: now.subtract(const Duration(days: 1)),
-    );
-    await store.add('tg://resolve?domain=telegram', now: now);
-    await store.add('https://example.com/first', now: now);
+    // Те же коды, что на фото для README, от старых к новым.
+    for (final (value, ago) in [
+      ('Hello from Toronto!', const Duration(days: 6)),
+      ('SMSTO:+12025550143:Appointment, please', const Duration(days: 5)),
+      ('geo:53.21917,6.56667?q=Groningen', const Duration(days: 4)),
+      ('mailto:photos@example.com', const Duration(days: 2)),
+      ('https://example.com/track/4821', const Duration(days: 1)),
+      ('tg://resolve?domain=telegram', const Duration(hours: 5)),
+      ('https://example.com/menu', const Duration(hours: 2)),
+      ('WIFI:T:WPA;S:Cafe Guest;P:latte2026;;', const Duration(minutes: 3)),
+    ]) {
+      await store.add(value, now: now.subtract(ago));
+    }
     await tester.pumpWidget(
       QrApp(
         locale: const Locale('en'),
@@ -292,8 +364,8 @@ void main() {
       ),
     );
     await tester.pumpAndSettle();
-    expect(find.text('https://example.com/first'), findsOneWidget);
-    expect(find.text('Home'), findsOneWidget);
+    expect(find.text('https://example.com/menu'), findsOneWidget);
+    expect(find.text('Cafe Guest'), findsOneWidget);
     await screenshot(tester, '05_history');
   });
 
