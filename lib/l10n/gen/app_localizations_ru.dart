@@ -29,6 +29,9 @@ class AppLocalizationsRu extends AppLocalizations {
   String get openPhoto => 'Открыть фото';
 
   @override
+  String get flashlight => 'Фонарик';
+
+  @override
   String get galleryLoadError => 'Не удалось открыть изображение';
 
   @override

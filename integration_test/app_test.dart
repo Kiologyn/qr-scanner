@@ -297,13 +297,16 @@ void main() {
     await screenshot(tester, '05_history');
   });
 
-  testWidgets('приложение запускается, есть кнопки галереи и истории', (
-    tester,
-  ) async {
-    await tester.pumpWidget(const QrApp(locale: Locale('en')));
-    await tester.pump(const Duration(seconds: 2));
-    expect(find.byKey(const Key('gallery-button')), findsOneWidget);
-    expect(find.byKey(const Key('history-button')), findsOneWidget);
-    await screenshot(tester, '03_scanner_start');
-  });
+  testWidgets(
+    'приложение запускается, есть кнопки галереи, фонарика и истории',
+    (tester) async {
+      await tester.pumpWidget(const QrApp(locale: Locale('en')));
+      await tester.pump(const Duration(seconds: 2));
+      expect(find.byKey(const Key('gallery-button')), findsOneWidget);
+      expect(find.byKey(const Key('history-button')), findsOneWidget);
+      // Кнопка фонарика есть, если у камеры есть вспышка (на телефоне есть).
+      expect(find.byKey(const Key('torch-button')), findsOneWidget);
+      await screenshot(tester, '03_scanner_start');
+    },
+  );
 }

@@ -6,6 +6,7 @@
   "retry": "重试",
   "history": "历史记录",
   "openPhoto": "打开照片",
+  "flashlight": "手电筒",
   "galleryLoadError": "无法打开图片",
   "galleryNoCode": "图片中未找到二维码",
   "galleryPickCode": "找到 {count} 个二维码，请点按需要的那个",

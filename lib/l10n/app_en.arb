@@ -6,6 +6,7 @@
   "retry": "Retry",
   "history": "History",
   "openPhoto": "Open photo",
+  "flashlight": "Flashlight",
   "galleryLoadError": "Couldn't open the image",
   "galleryNoCode": "No QR code found in the image",
   "galleryPickCode": "Codes found: {count}. Tap the one you need",

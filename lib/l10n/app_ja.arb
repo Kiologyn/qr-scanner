@@ -6,6 +6,7 @@
   "retry": "再試行",
   "history": "履歴",
   "openPhoto": "写真を開く",
+  "flashlight": "ライト",
   "galleryLoadError": "画像を開けませんでした",
   "galleryNoCode": "画像にQRコードが見つかりません",
   "galleryPickCode": "{count}件のコードが見つかりました。使うコードをタップしてください",

@@ -41,6 +41,8 @@ Android 7.0 or newer. There is no iPhone download yet.
   | Anything else | Shown as text, ready to copy |
 
   The original text of any code is always one tap away.
+- **Flashlight.** The button in the middle turns on the flashlight. It shines only while the camera
+  scans and goes off when a code is found or another screen opens.
 - **History.** The history button at the bottom left keeps the codes you scanned. Swipe one away to
   delete it.
 - **Quick Settings tile.** Add *Scan QR* to the Quick Settings panel (pull down the notification shade →

@@ -6,6 +6,7 @@
   "retry": "Reintentar",
   "history": "Historial",
   "openPhoto": "Abrir foto",
+  "flashlight": "Linterna",
   "galleryLoadError": "No se pudo abrir la imagen",
   "galleryNoCode": "No se encontró ningún código QR en la imagen",
   "galleryPickCode": "Códigos encontrados: {count}. Toca el que necesites",

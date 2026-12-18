@@ -29,6 +29,9 @@ class AppLocalizationsJa extends AppLocalizations {
   String get openPhoto => '写真を開く';
 
   @override
+  String get flashlight => 'ライト';
+
+  @override
   String get galleryLoadError => '画像を開けませんでした';
 
   @override

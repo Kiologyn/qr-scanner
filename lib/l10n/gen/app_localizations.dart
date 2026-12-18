@@ -137,6 +137,12 @@ abstract class AppLocalizations {
   /// **'Open photo'**
   String get openPhoto;
 
+  /// No description provided for @flashlight.
+  ///
+  /// In en, this message translates to:
+  /// **'Flashlight'**
+  String get flashlight;
+
   /// No description provided for @galleryLoadError.
   ///
   /// In en, this message translates to:

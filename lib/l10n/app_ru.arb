@@ -6,6 +6,7 @@
   "retry": "Повторить",
   "history": "История",
   "openPhoto": "Открыть фото",
+  "flashlight": "Фонарик",
   "galleryLoadError": "Не удалось открыть изображение",
   "galleryNoCode": "QR-код на изображении не найден",
   "galleryPickCode": "Найдено кодов: {count}. Нажмите на нужный",

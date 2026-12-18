@@ -28,6 +28,9 @@ class AppLocalizationsZh extends AppLocalizations {
   String get openPhoto => '打开照片';
 
   @override
+  String get flashlight => '手电筒';
+
+  @override
   String get galleryLoadError => '无法打开图片';
 
   @override
